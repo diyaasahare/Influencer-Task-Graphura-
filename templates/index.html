@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Influencer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Influencer Posting Recommendation System</h1>
+
+<div class="card-container">
+    {% for influencer in data %}
+    <div class="card">
+        <h2>{{ influencer.influencer_name }}</h2>
+        <p><strong>Email:</strong> {{ influencer.email }}</p>
+        <p><strong>Phone:</strong> {{ influencer.phone }}</p>
+        <p class="highlight">
+            Best Posting Day: {{ influencer.day_of_week }}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
